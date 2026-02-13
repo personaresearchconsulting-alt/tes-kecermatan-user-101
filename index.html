@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Persona Research & Consulting - Assessment Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0a192f;
+            --gold: #c5a059;
+            --ivory: #fdfcf9;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+        }
+
+        /* SECURITY: Anti-Selection */
+        * { 
+            box-sizing: border-box; 
+            transition: all 0.2s ease; 
+            -webkit-user-select: none; 
+            user-select: none; 
+        }
+
+        body {
+            background-color: var(--ivory);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- AUTH OVERLAY --- */
+        #auth-overlay, #expiry-overlay, #device-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--midnight); z-index: 1000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; text-align: center;
+        }
+
+        .auth-card {
+            background: var(--white); padding: 40px; border-radius: 20px;
+            width: 100%; max-width: 400px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .auth-card h2 { color: var(--midnight); margin-bottom: 20px; font-weight: 800; }
+        
+        input {
+            width: 100%; padding: 15px; margin-bottom: 15px;
+            border: 2px solid var(--border); border-radius: 12px;
+            font-size: 1rem; outline: none; text-align: center;
+        }
+
+        input:focus { border-color: var(--gold); }
+
+        .btn-auth {
+            width: 100%; padding: 15px; background: var(--midnight);
+            color: var(--gold); border: none; border-radius: 12px;
+            font-weight: 800; cursor: pointer; font-size: 1rem;
+        }
+
+        /* --- CONTENT --- */
+        header { background: var(--midnight); color: var(--gold); padding: 40px 20px; text-align: center; border-bottom: 5px solid var(--gold); }
+        .container { max-width: 800px; margin: -30px auto 40px; padding: 0 20px; width: 100%; flex-grow: 1; }
+        .test-list { display: grid; gap: 15px; }
+        
+        .test-card {
+            background: var(--white); padding: 25px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: space-between;
+            text-decoration: none; color: inherit; border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .test-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .test-card h3 { margin: 0; font-size: 1.1rem; color: var(--midnight); }
+        .test-card span { font-size: 0.75rem; color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .start-icon { background: #f1f5f9; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--midnight); font-weight: 800; }
+
+        footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #64748b; background: #fff; border-top: 1px solid var(--border); }
+        #error-msg { color: #ef4444; font-size: 0.85rem; margin-top: 10px; display: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <div style="color: var(--gold); font-weight: 800; letter-spacing: 3px; margin-bottom: 10px;">PERSONA SYSTEM</div>
+            <h2>Security Login</h2>
+            <input type="text" id="user-input" placeholder="Username" autocomplete="off">
+            <input type="password" id="pass-input" placeholder="Password">
+            <button class="btn-auth" onclick="validateAuth()">LOGIN TO ASSESSMENT</button>
+            <div id="error-msg">Akses Ditolak: Data Salah!</div>
+        </div>
+    </div>
+
+    <div id="expiry-overlay" style="display: none;">
+        <h1 style="color: var(--gold); font-weight: 800;">ACCESS EXPIRED</h1>
+        <p style="color: white; opacity: 0.8;">Batas waktu penggunaan telah habis.<br>Silakan hubungi admin: 0877 4251 5786</p>
+    </div>
+
+    <div id="device-overlay" style="display: none;">
+        <h1 style="color: var(--gold); font-weight: 800;">LIMIT REACHED</h1>
+        <p style="color: white; opacity: 0.8;">Akses diblokir. Maksimal 5 perangkat diperbolehkan.</p>
+    </div>
+
+    <header>
+        <div style="font-size: 0.8rem; letter-spacing: 4px; opacity: 0.7; margin-bottom: 5px;">PERSONA RESEARCH & CONSULTING</div>
+        <h1 style="margin: 0; font-weight: 800; font-size: 1.8rem;">Dashboard Assessment</h1>
+    </header>
+
+    <div class="container">
+        <div class="test-list" id="list-container">
+            <a href="tes_kecermatan_huruf.html" class="test-card">
+                <div>
+                    <span>Kecermatan</span>
+                    <h3>Tes Kecermatan Huruf (10 Kolom)</h3>
+                </div>
+                <div class="start-icon">▶</div>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <strong>Persona Research & Consulting</strong><br>
+        WhatsApp Support: 0877 4251 5786
+    </footer>
+
+    <script>
+        const AUTH_DATA = { user: "jihanjuls", pass: "jihanjuls375014" };
+        const EXPIRY_DATE = new Date("2026-02-20T23:59:59"); 
+        const MAX_DEVICES = 5;
+
+        function validateAuth() {
+            const u = document.getElementById('user-input').value;
+            const p = document.getElementById('pass-input').value;
+            if (u === AUTH_DATA.user && p === AUTH_DATA.pass) {
+                checkAccess();
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function checkAccess() {
+            if (new Date() > EXPIRY_DATE) {
+                document.getElementById('auth-overlay').style.display = 'none';
+                document.getElementById('expiry-overlay').style.display = 'flex';
+                return;
+            }
+
+            let personaToken = localStorage.getItem('persona_sys_token');
+            if (!personaToken) {
+                let usedCount = parseInt(localStorage.getItem('persona_dev_idx') || 0);
+                if (usedCount >= MAX_DEVICES) {
+                    document.getElementById('auth-overlay').style.display = 'none';
+                    document.getElementById('device-overlay').style.display = 'flex';
+                    return;
+                }
+                personaToken = 'TK-' + Date.now();
+                localStorage.setItem('persona_sys_token', personaToken);
+                localStorage.setItem('persona_dev_idx', usedCount + 1);
+            }
+
+            document.getElementById('auth-overlay').style.display = 'none';
+        }
+
+        document.getElementById('pass-input').addEventListener('keypress', e => {
+            if (e.key === 'Enter') validateAuth();
+        });
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
